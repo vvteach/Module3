@@ -1,4 +1,5 @@
 package io.github.magmapr;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -9,13 +10,16 @@ import com.badlogic.gdx.physics.box2d.Box2D;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+
 public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
     private World world;
     private ShipObject ship;
     private FitViewport viewport;
     private float accumulator;
-    @Override public void create() {
+
+    @Override
+    public void create() {
         Box2D.init();
         world = new World(new Vector2(0, 0), true);
         batch = new SpriteBatch();
@@ -23,7 +27,9 @@ public class Main extends ApplicationAdapter {
         viewport.apply(true);
         ship = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
     }
-    @Override public void render() {
+
+    @Override
+    public void render() {
         if (Gdx.input.isTouched()) ship.move(viewport.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0)));
         accumulator += Math.min(Gdx.graphics.getDeltaTime(), 0.25f);
         while (accumulator >= GameSettings.STEP_TIME) {
@@ -33,8 +39,20 @@ public class Main extends ApplicationAdapter {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
-        batch.begin(); ship.draw(batch); batch.end();
+        batch.begin();
+        ship.draw(batch);
+        batch.end();
     }
-    @Override public void resize(int width, int height) { viewport.update(width, height, true); }
-    @Override public void dispose() { ship.dispose(); world.dispose(); batch.dispose(); }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, true);
+    }
+
+    @Override
+    public void dispose() {
+        ship.dispose();
+        world.dispose();
+        batch.dispose();
+    }
 }
