@@ -34,7 +34,7 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(GameSettings.SCREEN_WIDTH, GameSettings.SCREEN_HEIGHT, new OrthographicCamera());
         viewport.apply(true);
         ship = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
-        ship2 = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150 + ship.height, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
+        //ship2 = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150 + ship.height, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
         gameSession = new GameSession();
         trashArray = new ArrayList<TrashObject>();
         contactManager = new ContactManager(world);
@@ -91,7 +91,7 @@ public class Main extends ApplicationAdapter {
 
     private void updateTrash() {
         for (int i = 0; i < trashArray.size(); i++) {
-            if (!trashArray.get(i).isInFrame()) {
+            if (!trashArray.get(i).isInFrame() || !trashArray.get(i).isAlive() ) {
                 world.destroyBody(trashArray.get(i).body);
                 trashArray.remove(i--);
             }

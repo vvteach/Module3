@@ -25,6 +25,7 @@ public class TrashObject extends GameObject {
 
     public void hit(){
         isAlive = false;
+
     }
 
     public boolean isAlive() {
