@@ -12,7 +12,7 @@ public class ShipObject extends GameObject {
         body.applyForceToCenter(new Vector2((target.x - getX()) * GameSettings.SHIP_FORCE_RATIO, (target.y - getY()) * GameSettings.SHIP_FORCE_RATIO), true);
     }
     @Override public void draw(SpriteBatch batch) {
-        if (getY() > GameSettings.SCREEN_HEIGHT / 2f - height / 2f) setY((GameSettings.SCREEN_HEIGHT - height) / 2);
+        //if (getY() > GameSettings.SCREEN_HEIGHT / 2f - height / 2f) setY((GameSettings.SCREEN_HEIGHT - height) / 2);
         if (getY() < height / 2f) setY(height / 2);
         if (getX() < -width / 2f) setX(GameSettings.SCREEN_WIDTH);
         if (getX() > GameSettings.SCREEN_WIDTH + width / 2f) setX(0);

@@ -14,7 +14,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
     private World world;
-    private ShipObject ship;
+    private ShipObject ship, ship2;
     private FitViewport viewport;
     private float accumulator;
 
@@ -26,6 +26,7 @@ public class Main extends ApplicationAdapter {
         viewport = new FitViewport(GameSettings.SCREEN_WIDTH, GameSettings.SCREEN_HEIGHT, new OrthographicCamera());
         viewport.apply(true);
         ship = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
+        ship2 = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150 + ship.height, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
     }
 
     @Override
@@ -41,6 +42,7 @@ public class Main extends ApplicationAdapter {
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
         ship.draw(batch);
+        ship2.draw(batch);
         batch.end();
     }
 
