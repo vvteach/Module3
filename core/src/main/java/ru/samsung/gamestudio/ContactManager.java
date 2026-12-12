@@ -13,7 +13,7 @@ public class ContactManager {
             @Override
             public void beginContact(Contact contact) {
                 // код, выполнияющийся в момент начала контакта
--                Fixture fixA = contact.getFixtureA();
+                Fixture fixA = contact.getFixtureA();
                 Fixture fixB = contact.getFixtureB();
 
                 int cDef = fixA.getFilterData().categoryBits;
