@@ -1,8 +1,8 @@
-package io.github.magmapr.lwjgl3;
+package ru.samsung.gamestudio.lwjgl3;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
-import io.github.magmapr.Main;
+import ru.samsung.gamestudio.Main;
 
 /** Launches the desktop (LWJGL3) application. */
 public class Lwjgl3Launcher {

@@ -1,4 +1,4 @@
-package io.github.magmapr;
+package ru.samsung.gamestudio;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
@@ -10,6 +10,10 @@ import com.badlogic.gdx.physics.box2d.Box2D;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import ru.samsung.gamestudio.objects.ShipObject;
+import ru.samsung.gamestudio.objects.TrashObject;
+
+import java.util.ArrayList;
 
 public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
@@ -17,6 +21,10 @@ public class Main extends ApplicationAdapter {
     private ShipObject ship, ship2;
     private FitViewport viewport;
     private float accumulator;
+    ArrayList<TrashObject> trashArray;
+    GameSession gameSession;
+    ContactManager contactManager;
+
 
     @Override
     public void create() {
@@ -27,6 +35,9 @@ public class Main extends ApplicationAdapter {
         viewport.apply(true);
         ship = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
         ship2 = new ShipObject(GameSettings.SCREEN_WIDTH / 2, 150 + ship.height, GameSettings.SHIP_WIDTH, GameSettings.SHIP_HEIGHT, "textures/ship.png", world);
+        gameSession = new GameSession();
+        trashArray = new ArrayList<TrashObject>();
+        contactManager = new ContactManager(world);
     }
 
     @Override
@@ -37,13 +48,33 @@ public class Main extends ApplicationAdapter {
             world.step(GameSettings.STEP_TIME, GameSettings.VELOCITY_ITERATIONS, GameSettings.POSITION_ITERATIONS);
             accumulator -= GameSettings.STEP_TIME;
         }
+        if (gameSession.shouldSpawnTrash()) {
+            TrashObject trashObject = new TrashObject(
+                GameSettings.TRASH_WIDTH, GameSettings.TRASH_HEIGHT,
+                "textures/trash.png",
+                world
+            );
+            trashArray.add(trashObject);
+        }
+
+        // ДВИЖЕНИЕ МУСОРА
+        updateTrash();
+
+
+
+
+        // РИСОВАНИЕ
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
+        // КОРАБЛЬ
         ship.draw(batch);
-        ship2.draw(batch);
+        //ship2.draw(batch);
+        // МУСОР
+        for (TrashObject trash : trashArray) trash.draw(batch);
         batch.end();
+
     }
 
     @Override
@@ -53,8 +84,18 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void dispose() {
-        ship.dispose();
+       // ship.dispose();
         world.dispose();
         batch.dispose();
     }
+
+    private void updateTrash() {
+        for (int i = 0; i < trashArray.size(); i++) {
+            if (!trashArray.get(i).isInFrame()) {
+                world.destroyBody(trashArray.get(i).body);
+                trashArray.remove(i--);
+            }
+        }
+    }
+
 }
